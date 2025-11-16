@@ -1,0 +1,167 @@
+:root {
+    --primary-color: #4361ee;
+    --secondary-color: #3a0ca3;
+    --background-color: #1a1a2e;
+    --card-bg: #16213e;
+    --text-color: #ffffff;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+.search-container {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+#citySearch {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    width: 60%;
+    max-width: 400px;
+    font-size: 16px;
+}
+
+#addCity {
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+#addCity:hover {
+    background-color: #45a049;
+}
+
+.weather-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.weather-card {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease;
+}
+
+.weather-card:hover {
+    transform: translateY(-5px);
+}
+
+.weather-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.city-name {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.weather-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.temp {
+    font-size: 3rem;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.weather-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.detail {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.detail i {
+    font-size: 1.2rem;
+    color: #4cc9f0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .weather-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .search-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    #citySearch {
+        width: 100%;
+    }
+    
+    #addCity {
+        width: 100%;
+    }
+}
+
+/* Weather condition specific styles */
+.weather-card.clear {
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+}
+
+.weather-card.clouds {
+    background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+}
+
+.weather-card.rain {
+    background: linear-gradient(135deg, #a8c0ff, #3f2b96);
+}
+
+.weather-card.mist {
+    background: linear-gradient(135deg, #e0e0e0, #bdbdbd);
+}
